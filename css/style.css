@@ -971,6 +971,23 @@
     color:var(--green);
     font-size:0.95rem;
   }
+
+  .product-price.has-discount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  }
+
+  .product-price .current-price {
+    color: var(--green);
+  }
+
+  .product-price .original-price {
+    color: #888;
+    text-decoration: line-through;
+    font-size: 0.8em;
+  }
+
   @media (min-width:721px){
     .products-grid{
       /* 340px = larghezza massima di ogni card: alzalo per ingrandire

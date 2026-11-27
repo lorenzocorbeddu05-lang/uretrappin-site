@@ -22,6 +22,13 @@ function renderProductCard(product, id){
     ? `<img class="product-photo product-photo--hover" src="${hoverSrc}" alt="" loading="lazy">`
     : '';
 
+  const price = product.originalPrice
+  ? `<span class="product-price has-discount">
+       <span class="current-price">${product.price}</span>
+       <span class="original-price">${product.originalPrice}</span>
+     </span>`
+  : `<span class="product-price">${product.price}</span>`;
+  
   return `
     <a class="product-card" href="product.html?id=${id}">
       <span class="product-photo-wrap">
@@ -29,7 +36,7 @@ function renderProductCard(product, id){
         ${hoverPhoto}
       </span>
       <span class="product-name">${product.name}</span>
-      <span class="product-price">${product.price}</span>
+      ${price}
     </a>
   `;
 }

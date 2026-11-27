@@ -5,7 +5,8 @@
     "codLabel": "T-Shirt Nera",
     "washingInstructions": true,
     "sizeGuideCategory": "tshirt",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/black-tshirt-0.jpg",
@@ -52,7 +53,8 @@
     "codLabel": "T-Shirt Bianca",
     "washingInstructions": true,
     "sizeGuideCategory": "tshirt",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/white-tshirt-0.jpg",
@@ -98,7 +100,8 @@
     "variant": "Heather Black, pink print",
     "codLabel": "Long Sleeve Nera scritta rosa",
     "sizeGuideCategory": "longsleeve",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/longsleeve-black-pink-0.jpg",
@@ -148,7 +151,8 @@
     "variant": "Heather Black, white print",
     "codLabel": "Long Sleeve Nera scritta bianca",
     "sizeGuideCategory": "longsleeve",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/longsleeve-black-white-0.jpg",
@@ -199,7 +203,8 @@
     "variant": "White, black print",
     "codLabel": "Long Sleeve Bianca scritta nera",
     "sizeGuideCategory": "longsleeve",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/longsleeve-white-black-0.jpg",
@@ -249,7 +254,8 @@
     "variant": "White, pink print",
     "codLabel": "Long Sleeve Bianca scritta rosa",
     "sizeGuideCategory": "longsleeve",
-    "price": "40€",
+    "price": "30€",
+    "originalPrice": "40€",
     "available": true,
     "photos": [
       "assets/products/longsleeve-white-pink-0.jpg",
@@ -299,7 +305,8 @@
     "name": "UT Crochet Mesh Cap",
     "variant": "Black and Green",
     "codLabel": "Mesh Cap",
-    "price": "45€",
+    "price": "35€",
+    "originalPrice": "45€",
     "available": true,
     "photos": [
       "assets/products/mesh-cap-0.jpg",
@@ -332,7 +339,8 @@
     "name": "UT Balaclava",
     "variant": "Black and Green",
     "codLabel": "Balaclava",
-    "price": "45€",
+    "price": "35€",
+    "originalPrice": "45€",
     "available": true,
     "photos": [
       "assets/products/balaclava-0.jpg",

@@ -269,7 +269,16 @@ async function loadProductDetail(){
     renderProductDetails(product);
 
     document.getElementById('productName').textContent = product.name;
-    document.getElementById('productPrice').textContent = product.price;
+    const priceEl = document.getElementById('productPrice');
+priceEl.classList.toggle('has-discount', Boolean(product.originalPrice));
+
+if (product.originalPrice) {
+  priceEl.innerHTML =
+    `<span class="current-price">${product.price}</span>` +
+    `<span class="original-price">${product.originalPrice}</span>`;
+} else {
+  priceEl.textContent = product.price;
+}
 
     const availabilityEl = document.getElementById('productAvailability');
     const mainPhotoEl = document.getElementById('productMainPhoto');
