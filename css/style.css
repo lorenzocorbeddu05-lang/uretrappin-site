@@ -1002,6 +1002,11 @@
     }
   }
 
+  .product-price--sold-out {
+  color: #888;
+  text-transform: uppercase;
+  }
+
   /* ---------- PRODUCT PAGE (dettaglio singolo prodotto) ----------
      Generata da js/script.js (loadProductDetail) leggendo
      data/products.json in base a ?id= nell'URL. Mobile: colonne

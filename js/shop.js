@@ -22,12 +22,18 @@ function renderProductCard(product, id){
     ? `<img class="product-photo product-photo--hover" src="${hoverSrc}" alt="" loading="lazy">`
     : '';
 
-  const price = product.originalPrice
-  ? `<span class="product-price has-discount">
-       <span class="current-price">${product.price}</span>
-       <span class="original-price">${product.originalPrice}</span>
-     </span>`
-  : `<span class="product-price">${product.price}</span>`;
+  const isSoldOut =
+  product.sizes?.length > 0 &&
+  product.sizes.every(size => product.soldOutSizes?.includes(size));
+
+  const price = isSoldOut
+    ? `<span class="product-price product-price--sold-out" data-i18n="product.soldOut">Esaurito</span>`
+    : product.originalPrice
+      ? `<span class="product-price has-discount">
+          <span class="current-price">${product.price}</span>
+          <span class="original-price">${product.originalPrice}</span>
+        </span>`
+      : `<span class="product-price">${product.price}</span>`;
   
   return `
     <a class="product-card" href="product.html?id=${id}">
