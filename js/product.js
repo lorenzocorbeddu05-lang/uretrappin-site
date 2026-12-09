@@ -202,7 +202,9 @@ function updateAvailability(product, sizeSelect, availabilityEl, buyButton, codB
 function updateProductMeta(product){
   document.title = `${product.name} — U'RE TRAPPIN'`;
 
-  const description = `${product.name} (${product.variant}) — ${product.price}. ${t('product.metaAvailable')}`;
+  // isProductSoldOut è in js/shop.js (incluso prima di questo file).
+  const metaStatus = t(isProductSoldOut(product) ? 'product.metaSoldOut' : 'product.metaAvailable');
+  const description = `${product.name} (${product.variant}) — ${product.price}. ${metaStatus}`;
   const metaDescription = document.querySelector('meta[name="description"]');
   if (metaDescription) metaDescription.setAttribute('content', description);
 
@@ -326,6 +328,9 @@ if (product.originalPrice) {
         .filter(entry => entry.cardId !== id)
         .map(entry => renderProductCard(entry.product, entry.cardId))
         .join('');
+      // Le card possono contenere "Esaurito" (data-i18n): senza questa
+      // chiamata resterebbe in italiano anche con la lingua inglese.
+      translate(relatedGrid);
     }
   } catch (err) {
     console.error('Errore nel caricamento di data/products.json:', err);

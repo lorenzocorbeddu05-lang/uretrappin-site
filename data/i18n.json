@@ -51,6 +51,7 @@
     "product.notFound": "Prodotto non trovato.",
     "product.error": "Impossibile caricare il prodotto al momento.",
     "product.metaAvailable": "Disponibile su U're Trappin'.",
+    "product.metaSoldOut": "Esaurito su U're Trappin'.",
 
     "meta.privacy.desc": "Privacy Policy di U're Trappin'.",
     "meta.terms.title": "Termini e Condizioni — U'RE TRAPPIN'",
@@ -106,6 +107,7 @@
     "product.notFound": "Product not found.",
     "product.error": "Unable to load the product right now.",
     "product.metaAvailable": "Available at U're Trappin'.",
+    "product.metaSoldOut": "Sold out at U're Trappin'.",
 
     "meta.privacy.desc": "U're Trappin' Privacy Policy.",
     "meta.terms.title": "Terms & Conditions — U'RE TRAPPIN'",

@@ -9,6 +9,21 @@
    modifica la lista. Non serve toccare questo file né shop.html.
    ========================================================= */
 
+/**
+ * Prodotto esaurito "per intero": segnato non disponibile
+ * ("available": false in data/products.json — l'unico modo per gli
+ * accessori senza taglie, Mesh Cap e Balaclava) oppure con TUTTE le
+ * taglie in "soldOutSizes". Usata sia dalle card (qui sotto) sia dai
+ * meta tag della pagina prodotto (js/product.js), così le due cose
+ * dicono sempre lo stesso.
+ */
+function isProductSoldOut(product){
+  if (!product.available) return true;
+  const sizes = product.sizes || [];
+  return sizes.length > 0 &&
+    sizes.every(size => (product.soldOutSizes || []).includes(size));
+}
+
 function renderProductCard(product, id){
   // Foto mostrata al passaggio del mouse su desktop (vedi
   // .product-photo--hover in CSS): SEMPRE product.hoverPhoto (il
@@ -22,11 +37,7 @@ function renderProductCard(product, id){
     ? `<img class="product-photo product-photo--hover" src="${hoverSrc}" alt="" loading="lazy">`
     : '';
 
-  const isSoldOut =
-  product.sizes?.length > 0 &&
-  product.sizes.every(size => product.soldOutSizes?.includes(size));
-
-  const price = isSoldOut
+  const price = isProductSoldOut(product)
     ? `<span class="product-price product-price--sold-out" data-i18n="product.soldOut">Esaurito</span>`
     : product.originalPrice
       ? `<span class="product-price has-discount">
