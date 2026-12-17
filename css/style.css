@@ -712,13 +712,16 @@
      riempie sempre l'intero rettangolo, qualunque sia il formato reale
      delle foto (object-fit:cover). Il pattern dipende dal NUMERO di
      foto del locale — una classe modificatrice per ogni numero usato
-     in galleria (mosaic--3/5/7/8/9; il pattern base senza modificatore
+     in galleria (mosaic--3/5/7/8/9/11; il pattern base senza modificatore
      e mosaic--b/c/d coprono i gruppi da 4 foto, vedi gallery.html per
      quale classe usa ogni locale). */
   .mosaic{
     column-count:1;
     column-gap:0.8rem;
   }
+  /* Separatori di riga del pattern mosaic--11: servono solo da
+     desktop (vedi sotto), su mobile non esistono. */
+  .mosaic-break{ display:none; }
   .mosaic img{
     width:100%;
     display:block;
@@ -833,6 +836,47 @@
         "a a b c"
         "a a d e"
         "f g h i";
+    }
+
+    /* Pattern per 11 foto (es. Imola/Monsterland, 5 orizzontali + 6
+       verticali): "muro di mattoni" senza hero, righe sfalsate, e
+       NESSUN RITAGLIO — le foto si vedono intere nel loro formato
+       reale (3:2 / 2:3). Per questo non è una griglia a celle fisse
+       come gli altri pattern (lì object-fit:cover taglia i bordi) ma
+       una "justified gallery" in flex: ogni foto ha flex-grow pari al
+       suo rapporto larghezza/altezza (orizzontale 1.5, verticale
+       .vert 0.667), così in ogni riga le larghezze sono proporzionali
+       ai formati e le altezze vengono identiche; ogni riga prende da
+       sola l'altezza che serve a riempire la larghezza. Le righe sono
+       decise in gallery.html dai separatori .mosaic-break:
+         H H  /  V H V  /  H V V  /  V V H
+       Se le foto venissero ritagliate in un altro formato, vanno
+       aggiornati i flex-grow qui sotto. */
+    .mosaic--11{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      /* Solo gap orizzontale: lo spazio tra le righe lo dà il
+         margin-bottom delle foto, perché con row-gap la riga "vuota"
+         del separatore .mosaic-break raddoppierebbe lo spazio. */
+      column-gap:0.8rem;
+      row-gap:0;
+    }
+    .mosaic.mosaic--11 img{
+      flex:1.5 1 0;   /* foto orizzontali 3:2 */
+      margin-bottom:0.8rem;
+      min-width:0;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+    }
+    .mosaic.mosaic--11 img.vert{
+      flex-grow:0.6667; /* foto verticali 2:3 */
+    }
+    .mosaic--11 .mosaic-break{
+      display:block;
+      flex-basis:100%;
+      height:0;
     }
 
     .mosaic img:nth-child(1){ grid-area:a; }
